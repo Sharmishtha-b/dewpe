@@ -1,0 +1,154 @@
+# Dewpe safety flags.
+#
+# These are FLAGS, not verdicts. Most flagged ingredients are perfectly fine for most people;
+# they matter for sensitive / allergy-prone skin or specific situations (e.g. pregnancy).
+# Ingredient lists don't give concentrations, so nothing here can say "this product is unsafe".
+#
+# level:
+#   caution - worth knowing before you swap; a dupe that ADDS one of these is not a clean swap
+#   info    - context only, never blocks a dupe
+#
+# Matching (on normalized, lowercase ingredient tokens; exact/contains values are run through
+# the same normalizer, so write them the way they appear on labels):
+#   exact:    token == value
+#   contains: value appears in token as whole words
+#   regex:    Python regex searched in token
+#   max_position: only count it if it appears within the first N ingredients (0-based < N)
+#
+# Deliberately NOT flagged (for now): parabens (short-chain ones are permitted in the EU and US;
+# evidence of harm at cosmetic levels is weak), "comedogenic" lists (ratings come from rabbit-ear
+# tests and don't translate well to finished products), silicones, sulfates.
+
+flags:
+  - id: fragrance
+    label: Added fragrance
+    level: caution
+    why: Fragrance is one of the most common causes of cosmetic contact allergy.
+    source: EU Cosmetics Regulation 1223/2009; SCCS opinion on fragrance allergens (SCCS/1459/11)
+    match:
+      exact: [fragrance]
+
+  - id: essential_oils
+    label: Essential oils
+    level: caution
+    why: Fragrant plant oils contain the same allergens as added fragrance (linalool, limonene...).
+    source: SCCS/1459/11 (fragrance allergens incl. natural extracts)
+    match:
+      regex:
+        - "^(?!.*\\b(seed|kernel|nut)\\s+oil$)(lavandula|citrus|mentha|eucalyptus|melaleuca|rosmarinus|cananga|juniperus|pelargonium|cymbopogon|cinnamomum|eugenia|salvia|origanum|thymus|santalum|boswellia|pogostemon|vetiveria|cupressus|abies|pinus|litsea|ocimum|anthemis|chamomilla|matricaria|rosa damascena|rosa centifolia|jasminum|michelia|citrus aurantium|cedrus|myrtus|commiphora|elettaria|zingiber|coriandrum|foeniculum|illicium|laurus|leptospermum|ravensara|aniba)\\b.*\\boil$"
+        # Bare plant names with no plant part / preparation ("lavandula angustifolia",
+        # "eucalyptus") are how some brands list the oil itself. Extracts, waters, juices etc.
+        # are excluded, and so are chamomile species (usually a soothing extract, not an oil).
+        - "^(lavandula|citrus|mentha|eucalyptus|melaleuca|rosmarinus|cananga|pelargonium|cymbopogon|cinnamomum|eugenia|santalum|pogostemon|vetiveria|jasminum|rosa damascena|rosa centifolia|cedrus|litsea|juniperus|boswellia)\\b(?!.*\\b(extract|water|juice|powder|wax|butter|ferment|cell|culture|seed|fruit|callus|stem|filtrate|lysate)\\b)[a-z ]*$"
+      contains: [essential oil]
+
+  - id: cooling_irritants
+    label: Cooling agents (menthol, camphor, eucalyptus)
+    level: caution
+    why: The "tingle" comes from irritating the skin; a common problem for sensitive skin and lips.
+    source: General dermatology guidance (e.g. AAD advice for sensitive skin and chapped lips)
+    match:
+      exact: [menthol, camphor, eucalyptus, menthyl lactate, peppermint]
+
+  - id: fragrance_allergens
+    label: Labelled fragrance allergens
+    level: caution
+    why: The EU requires these to be named on labels because they trigger allergy in some people.
+    source: EU Cosmetics Regulation 1223/2009 Annex III (the original 26 allergens)
+    match:
+      exact:
+        - linalool
+        - limonene
+        - citronellol
+        - geraniol
+        - citral
+        - eugenol
+        - isoeugenol
+        - coumarin
+        - benzyl benzoate
+        - benzyl salicylate
+        - benzyl cinnamate
+        - cinnamal
+        - cinnamyl alcohol
+        - farnesol
+        - hexyl cinnamal
+        - amyl cinnamal
+        - amylcinnamyl alcohol
+        - anise alcohol
+        - alphaisomethyl ionone
+        - butylphenyl methylpropional
+        - hydroxycitronellal
+        - hydroxyisohexyl 3-cyclohexene carboxaldehyde
+        - methyl 2-octynoate
+        - evernia prunastri extract
+        - evernia furfuracea extract
+
+  - id: isothiazolinones
+    label: Methylisothiazolinone (MI/MCI)
+    level: caution
+    why: A strong contact allergen; banned in EU leave-on products since 2017.
+    source: Commission Regulation (EU) 2016/1198; SCCS/1557/15
+    match:
+      exact: [methylisothiazolinone, methylchloroisothiazolinone]
+
+  - id: formaldehyde_releasers
+    label: Formaldehyde-releasing preservative
+    level: caution
+    why: Slowly releases formaldehyde, a known skin sensitiser.
+    source: Commission Regulation (EU) 2022/1181 (labelling of formaldehyde releasers)
+    match:
+      exact:
+        - dmdm hydantoin
+        - imidazolidinyl urea
+        - diazolidinyl urea
+        - quaternium-15
+        - 2-bromo-2-nitropropane-1,3-diol
+        - sodium hydroxymethylglycinate
+        - bronopol
+
+  - id: drying_alcohol
+    label: Drying alcohol high in the list
+    level: caution
+    why: Denatured/ethyl alcohol near the top can dry out or irritate dry and sensitive skin.
+    source: General dermatology guidance; position-based because concentration is unknown
+    match:
+      exact: [alcohol denat, alcohol, ethanol, isopropyl alcohol, sd alcohol]
+      max_position: 5
+
+  - id: pregnancy_retinoid
+    label: Retinoid (ask your doctor if pregnant)
+    level: info
+    why: Retinoids are commonly avoided during pregnancy; check with a healthcare professional.
+    source: General clinical guidance (e.g. ACOG); not medical advice
+    match:
+      regex: ["^(retinol|retinal|retinaldehyde|retinyl [a-z]+|hydroxypinacolone retinoate|tretinoin)$"]
+
+  - id: pregnancy_salicylic
+    label: Salicylic acid (ask your doctor if pregnant)
+    level: info
+    why: Low-strength topical use is generally considered fine, but strong peels are often avoided.
+    source: General clinical guidance; not medical advice
+    match:
+      exact: [salicylic acid]
+
+  - id: sunscreen
+    label: Sunscreen filters - SPF not verified
+    level: info
+    why: Similar ingredients do NOT mean the same SPF. SPF depends on formulation and testing.
+    source: SPF is a tested claim, not derivable from an ingredient list
+    match:
+      exact:
+        - avobenzone
+        - octinoxate
+        - octisalate
+        - homosalate
+        - octocrylene
+        - oxybenzone
+        - ethylhexyl methoxycinnamate
+        - ethylhexyl salicylate
+        - butyl methoxydibenzoylmethane
+        - bis-ethylhexyloxyphenol methoxyphenyl triazine
+        - diethylamino hydroxybenzoyl hexyl benzoate
+        - ethylhexyl triazone
+        - drometrizole trisiloxane
+        - terephthalylidene dicamphor sulfonic acid

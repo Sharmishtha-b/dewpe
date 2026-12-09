@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dewpe · vibe check</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#191919; --ink2:#666; --line:#e6e6e6; --bg:#fafaf7; --card:#fff; --accent:#257de0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+         color:var(--ink); background:var(--bg); }
+  header { padding:18px 28px 10px; display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  h1 { font-size:20px; margin:0; }
+  .tag { color:var(--ink2); }
+  .bar { height:4px; background:var(--line); margin:0 28px; border-radius:2px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--accent); transition:width .2s; }
+  main { max-width:760px; margin:0 auto; padding:28px; }
+  .meta { color:var(--ink2); margin-bottom:10px; }
+  .q { font-size:18px; margin:0 0 14px; }
+  .q b { background:#e8f1fc; color:#1a5fb4; padding:1px 8px; border-radius:6px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px;
+          padding:22px 24px; font-size:19px; line-height:1.5; }
+  .product { font-size:13px; color:var(--ink2); margin-top:10px; }
+  .votes { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; }
+  .vote { font-size:16px; padding:12px 16px; border-radius:10px; border:1.5px solid var(--line);
+          background:var(--card); cursor:pointer; text-align:left; }
+  .vote small { display:block; font-size:12px; color:var(--ink2); }
+  .vote:hover { border-color:var(--ink2); }
+  .vote.on { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent) inset; }
+  .nav { display:flex; justify-content:space-between; margin-top:16px; }
+  .nav button { font-size:14px; padding:8px 14px; border-radius:8px; border:1px solid var(--line);
+                background:var(--card); cursor:pointer; }
+  .nav button:disabled { opacity:.4; cursor:default; }
+  .done { text-align:center; padding:60px 20px; }
+  .done h2 { font-size:28px; margin:0 0 8px; }
+  .err { color:#b42318; margin-top:12px; }
+  @media (max-width: 560px) { .votes { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>vibe check ✨</h1>
+  <span class="tag">One sentence from a review. What does it say about the highlighted thing? Gut call is fine.</span>
+</header>
+<div class="bar"><div id="progress"></div></div>
+<main id="app"></main>
+
+<script>
+const ITEMS = __ITEMS__;
+const VOTES = [
+  ["pos",     "👍 Positive",  "they liked it / no problem"],
+  ["neg",     "👎 Negative",  "they had a problem with it"],
+  ["neutral", "😐 Neutral",   "no clear opinion, or both"],
+  ["off",     "🚫 Not about it", "the sentence isn't really about this"],
+];
+let idx = ITEMS.findIndex(p => !p.label);
+if (idx === -1) idx = ITEMS.length;
+let error = "";
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render() {
+  const n = ITEMS.length, labelled = ITEMS.filter(p => p.label).length;
+  document.getElementById("progress").style.width = (100 * labelled / n) + "%";
+  const app = document.getElementById("app");
+  if (idx >= n) {
+    app.innerHTML = `<div class="done"><h2>all ${n} done 🎉</h2>
+      <p>Labels are saved. Go tell Claude “done”.</p>
+      <p><button class="vote" onclick="idx=0; render()">← review my answers</button></p></div>`;
+    return;
+  }
+  const p = ITEMS[idx];
+  app.innerHTML = `
+    <div class="meta"><b>${idx + 1} of ${n}</b></div>
+    <p class="q">What does this say about <b>${esc(p.aspect)}</b>?</p>
+    <div class="card">“${esc(p.sentence)}”<div class="product">${esc(p.product)}</div></div>
+    <div class="votes">
+      ${VOTES.map(([v, t, s], k) => `<button class="vote ${p.label === v ? "on" : ""}" onclick="vote('${v}')">${t} <small>${s} · key ${k + 1}</small></button>`).join("")}
+    </div>
+    ${error ? `<div class="err">${esc(error)}</div>` : ""}
+    <div class="nav">
+      <button onclick="go(-1)" ${idx === 0 ? "disabled" : ""}>← back</button>
+      <button onclick="go(1)">skip →</button>
+    </div>`;
+}
+
+async function vote(label) {
+  const p = ITEMS[idx];
+  try {
+    const r = await fetch("/label", {method: "POST", headers: {"Content-Type": "application/json"},
+                                      body: JSON.stringify({id: p.id, label})});
+    if (!r.ok) throw new Error(await r.text());
+    p.label = label; error = "";
+    const next = ITEMS.findIndex((q, i) => i > idx && !q.label);
+    idx = next === -1 ? (ITEMS.every(q => q.label) ? ITEMS.length : idx + 1) : next;
+  } catch (e) { error = "Couldn't save that one (" + e.message + "). Is the label server still running?"; }
+  render();
+}
+
+function go(step) { idx = Math.min(ITEMS.length, Math.max(0, idx + step)); error = ""; render(); }
+
+document.addEventListener("keydown", e => {
+  if (idx >= ITEMS.length) return;
+  if (["1", "2", "3", "4"].includes(e.key)) vote(VOTES[+e.key - 1][0]);
+  if (e.key === "ArrowLeft") go(-1);
+  if (e.key === "ArrowRight") go(1);
+});
+render();
+</script>
+</body>
+</html>

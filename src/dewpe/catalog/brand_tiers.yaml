@@ -1,0 +1,326 @@
+# Typical price tier for brands that Sephora doesn't sell (Sephora brands get their tier
+# from their own prices, see brands.py).
+#
+# These are ESTIMATES of a typical full-size product's US price, written by hand from general
+# knowledge of each brand (2023-2026). They are only used to decide whether a product is
+# "cheaper" than a Sephora original when we have no exact price. The site labels them as
+# estimates and offers a "check price" link.
+#
+# 1 = $     (under ~$16)
+# 2 = $$    (~$16-35)
+# 3 = $$$   (~$35-65)
+# 4 = $$$$  (over ~$65)
+#
+# Keys are brand names; they're normalised with brands.brand_key, so spelling/case/accents
+# don't matter. Brands not listed get no tier: they can show up as "similar" products but are
+# never called a cheaper dupe.
+
+tiers:
+  # drugstore / budget
+  Neutrogena: 1
+  Garnier: 1
+  Nivea: 1
+  Eucerin: 1
+  Cetaphil: 1
+  CeraVe: 1
+  Aveeno: 1
+  e.l.f. cosmetics: 1
+  Revolution Beauty: 1
+  Burt's Bees: 1
+  Simple Skincare: 1
+  Simple: 1
+  Vanicream: 1
+  Differin: 1
+  Clean & Clear: 1
+  Biore: 1
+  Pond's: 1
+  St. Ives: 1
+  Vaseline: 1
+  Palmer's: 1
+  Thayers: 1
+  Alba Botanical: 1
+  Acure: 1
+  Pacifica: 1
+  Andalou Naturals: 1
+  Yes To: 1
+  Shea Moisture: 1
+  Hawaiian Tropic: 1
+  Sun Bum: 1
+  bondi sands: 1
+  Soap & Glory: 1
+  Boots: 1
+  Botanics: 1
+  Superdrug: 1
+  Primark: 1
+  Ulta: 1
+  Trader Joe's: 1
+  Freeman: 1
+  Makeup Artist's Choice: 1
+  Advanced Clinicals: 1
+  Eva Naturals: 1
+  The Creme Shop: 1
+  Victoria Beauty: 1
+  Balea: 1
+  ISANA: 1
+  HEMA: 1
+  Ziaja: 1
+  Sukin: 1
+  Natio: 1
+  QV: 1
+  Dermaveen: 1
+  MooGoo: 1
+  Mixa: 1
+  SebaMed: 1
+  Marcelle: 1
+  Minetan: 1
+  REVOX B77: 1
+  Ryor: 1
+  Catrice: 1
+  Beauty Bay: 1
+  Skin Proud: 1
+  Urban Hydration: 1
+  Dr. PAWPAW: 1
+  Geek & Gorgeous: 1
+  Q + A: 1
+  Minimalist: 1
+  Plum Goodness: 1
+  Dot & Key Skincare: 1
+  mCaffeine: 1
+  Himalaya: 1
+  The Purest Solutions: 1
+  maru.derm: 1
+  Galderma: 1
+  Rohto Mentholatum: 1
+  Hada Labo: 1
+  Kose Cosmeport: 1
+  BCL: 1
+  Muji: 1
+  Safi: 1
+  Skintific: 1
+  Somethinc: 1
+  Avoskin: 1
+  Sallve: 1
+  Principia: 1
+  Creamy: 1
+  # budget indie / "dupe-friendly" brands
+  Good Molecules: 1
+  BYOMA: 1
+  Bubble: 1
+  Cocokind: 1
+  Versed: 1
+  Hero Cosmetics: 1
+  Starface: 1
+  Fourth Ray Beauty: 1
+  The Inkey List: 1
+  AOA Skin: 1
+  Rael: 1
+  # K-beauty and J-beauty, budget end
+  TONYMOLY: 1
+  The Saem: 1
+  Mizon: 1
+  A'Pieu: 1
+  The Face Shop: 1
+  Holika Holika: 1
+  Etude House: 1
+  Nature Republic: 1
+  Skinfood: 1
+  Mediheal: 1
+  Farm Stay: 1
+  Frudia: 1
+  Secret Key: 1
+  It's Skin: 1
+  JMsolution: 1
+  Elizavecca: 1
+  The Skin House: 1
+  G9 Skin: 1
+  Cos De BAHA: 1
+  Peach Slices: 1
+  SCINIC: 1
+  LEADERS: 1
+  APRILSKIN: 1
+  DEWYTREE: 1
+  Papa Recipe: 1
+  Facetory: 1
+  Petitfee & Koelf: 1
+  One Thing: 1
+  SNP: 1
+  Sweet Chef: 1
+  Bonajour: 1
+  ILLIYOON: 1
+  Bring Green: 1
+  Esfolio: 1
+  # mid-range ($$)
+  La Roche-Posay: 2
+  Avene: 2
+  Eau Thermale Avene: 2
+  Bioderma: 2
+  Vichy: 2
+  Uriage: 2
+  SVR: 2
+  Nuxe: 2
+  L'Oreal: 2
+  Olay: 2
+  RoC: 2
+  No7: 2
+  The Body Shop: 2
+  Yves Rocher: 2
+  LUSH: 2
+  Weleda: 2
+  Lumene: 2
+  Naturium: 2
+  Pixi Beauty: 2
+  Bliss: 2
+  Derma E: 2
+  Honest Beauty: 2
+  Truly: 2
+  Indeed Labs: 2
+  Beauty Pie: 2
+  Curology: 2
+  Typology: 2
+  Proactiv: 2
+  Mad Hippie: 2
+  Kopari: 2
+  Beekman 1802: 2
+  Earth Harbor: 2
+  Skin Gym: 2
+  Kylie Skin: 2
+  Fenty Beauty: 2
+  Urban Skin: 2
+  Mary Kay: 2
+  Dermelect: 2
+  Averr Aglow: 2
+  DRMTLGY: 2
+  Lumin: 2
+  Maelove: 2
+  Meow Meow Tweet: 2
+  Keys Soulcare: 2
+  Sympli Beautiful: 2
+  Azelique: 2
+  SLMD: 2
+  Vacation: 2
+  Lather: 2
+  Timeless Skin Care: 2
+  Teami: 2
+  Dermatica: 2
+  Face Reality Skincare: 2
+  Skin Actives Scientific: 2
+  FaceTheory: 2
+  Three Ships Beauty: 2
+  HELIOCARE: 2
+  Sesderma: 2
+  Dermocracy: 2
+  Dr. Jetske Ultee: 2
+  Daylong: 2
+  # K-beauty, mid
+  COSRX: 2
+  Missha: 2
+  Round Lab: 2
+  Neogen: 2
+  Isntree: 2
+  Mixsoon: 2
+  PURITO: 2
+  Benton: 2
+  Pyunkang Yul: 2
+  Some By Mi: 2
+  Dr.Ceuracle: 2
+  ma:nyo: 2
+  SKIN1004: 2
+  Banobagi: 2
+  I'm from: 2
+  Dear, Klairs: 2
+  heimish: 2
+  Coxir: 2
+  Numbuzin: 2
+  Tiam: 2
+  Mary & May: 2
+  Mamonde: 2
+  Village 11 Factory: 2
+  Rovectin: 2
+  Peach & Lily: 2
+  Beauty of Joseon: 2
+  Abib: 2
+  Hanskin: 2
+  May Coop: 2
+  JUMISO: 2
+  Thank You Farmer: 2
+  Make p:rem: 2
+  Sioris: 2
+  iUNIK: 2
+  Beplain: 2
+  Dr.G: 2
+  Haruharu Wonder: 2
+  Nacific: 2
+  Zeroid: 2
+  Goodal: 2
+  Whamisa: 2
+  Banila Co: 2
+  MediCube: 2
+  The Potions: 2
+  AXIS - Y: 2
+  Torriden: 2
+  Ottie: 2
+  By WishTrend: 2
+  AHC Beauty: 2
+  Acwell: 2
+  Aromatica: 2
+  Skin&Lab: 2
+  Radiant Seoul: 2
+  VT Cosmetics: 2
+  BRTC: 2
+  Hanyul: 2
+  Anua: 2
+  Celimax: 2
+  KLAVUU: 2
+  Then I Met You: 2
+  Holy Snails: 2
+  DHC: 2
+  PSA SKIN: 2
+  # premium ($$$)
+  Kiehl's: 3
+  EltaMD: 3
+  ISDIN: 3
+  Medik8: 3
+  Eminence Organics: 3
+  boscia: 3
+  Renee Rouleau Skin Care: 3
+  ClarityRx: 3
+  Ultrasun: 3
+  Glytone: 3
+  Merle Norman: 3
+  Juice Beauty: 3
+  Philosophy: 3
+  G.M. Collin: 3
+  Babor: 3
+  Replenix: 3
+  OSEA: 3
+  Dr. Denese SkinScience: 3
+  IMAGE skincare: 3
+  GLAMGLOW: 3
+  Niod: 3
+  Iope: 3
+  Institut Esthederm: 3
+  MIAMO: 3
+  Elizabeth Arden: 3
+  HoliFrog: 3
+  Dermaceutic Laboratoire: 3
+  Rodan + Fields: 3
+  Skin Inc: 3
+  Exuviance: 3
+  Grown Alchemist: 3
+  PCA Skin: 3
+  BIOTHERM: 3
+  Beautycounter: 3
+  Goldfaden MD: 3
+  # luxury ($$$$)
+  SkinCeuticals: 4
+  Biologique Recherche: 4
+  La Prairie: 4
+  Elemis: 4
+  Chanel: 4
+  Obagi: 4
+  ZO Skin Health: 4
+  Oskia: 4
+  Allies of Skin: 4
+  Perricone MD: 4
+  SkinBetter Science: 4
+  AMOREPACIFIC: 4

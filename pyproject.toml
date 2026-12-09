@@ -1,0 +1,49 @@
+[project]
+name = "dewpe"
+version = "0.1.0"
+description = "Skincare dupe finder + skin-type advisor. Same glow, smaller price."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "numpy>=1.26",
+    "scikit-learn>=1.5",
+    "pyyaml>=6",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "jupyterlab>=4",
+    "ipykernel>=6",
+    "kaggle>=1.6",
+]
+# Sentiment model for aspect polarity. For an NVIDIA GPU, install torch from the CUDA index
+# first (see README > Setup); plain `pip install` gives the CPU build.
+models = [
+    "torch>=2.6",
+    "transformers>=4.45",
+    "sentencepiece>=0.2",
+    "tiktoken>=0.7",
+    "protobuf>=4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dewpe"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

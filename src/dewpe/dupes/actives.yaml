@@ -1,0 +1,90 @@
+# Key actives: the ingredients a product is actually *for*.
+#
+# A dupe must share the original's hero actives (grouped, so glycolic vs lactic acid both
+# count as "AHA"). Without this, two "water + glycerin + preservatives" formulas look like
+# twins even if one is a retinol serum and the other a plain moisturizer.
+#
+# Matching uses the same rules as safety_lists.yaml (exact / contains / regex).
+
+actives:
+  retinoids:
+    label: Retinoids
+    what: "Vitamin A. Speeds up skin renewal: fine lines, texture and breakouts. Can irritate at first; use at night."
+    regex: ["^(retinol|retinal|retinaldehyde|retinyl [a-z]+|hydroxypinacolone retinoate)$"]
+  bakuchiol:
+    label: Bakuchiol
+    what: "A plant-based alternative to retinol, usually gentler."
+    exact: [bakuchiol]
+  vitamin_c:
+    label: Vitamin C
+    what: "Antioxidant that brightens and evens skin tone, and helps sunscreen protect."
+    exact:
+      - ascorbic acid
+      - 3-o-ethyl ascorbic acid
+      - ethyl ascorbic acid
+      - sodium ascorbyl phosphate
+      - magnesium ascorbyl phosphate
+      - ascorbyl glucoside
+      - tetrahexyldecyl ascorbate
+      - ascorbyl tetraisopalmitate
+      - ascorbyl palmitate
+  niacinamide:
+    label: Niacinamide
+    what: "Vitamin B3. Helps with oiliness, redness, pores and uneven tone; easy to tolerate."
+    exact: [niacinamide]
+  aha:
+    label: AHAs
+    what: "Exfoliating acid (glycolic, lactic…). Smooths texture and brightens; can sting."
+    exact: [glycolic acid, lactic acid, mandelic acid, tartaric acid]
+  bha:
+    label: BHA
+    what: "Salicylic acid. Gets into pores, so it's good for blackheads and breakouts."
+    exact: [salicylic acid, betaine salicylate, capryloyl salicylic acid]
+  pha:
+    label: PHAs
+    what: "A very gentle exfoliating acid, good for sensitive skin."
+    exact: [gluconolactone, lactobionic acid]
+  azelaic:
+    label: Azelaic acid
+    what: "Calms redness and breakouts and fades marks."
+    exact: [azelaic acid, potassium azeloyl diglycinate]
+  hyaluronic:
+    label: Hyaluronic acid
+    what: "Holds lots of water, so skin feels plump and hydrated."
+    exact: [hyaluronic acid, sodium hyaluronate, hydrolyzed hyaluronic acid, sodium hyaluronate crosspolymer, hydrolyzed sodium hyaluronate]
+  ceramides:
+    label: Ceramides
+    what: "Fats your skin barrier is made of; help it hold on to moisture."
+    regex: ["^ceramide [a-z0-9]+$"]
+  peptides:
+    label: Peptides
+    what: "Small proteins used to support firmness; evidence is mixed."
+    regex: ["peptide-\\d+", "^copper tripeptide"]
+  benzoyl_peroxide:
+    label: Benzoyl peroxide
+    what: "Kills acne bacteria. Effective but drying, and it can bleach fabric."
+    exact: [benzoyl peroxide]
+  sulfur:
+    label: Sulfur
+    what: "An old-school acne and oil fighter; drying."
+    exact: [sulfur]
+  tranexamic:
+    label: Tranexamic acid
+    what: "Fades dark spots and discolouration."
+    exact: [tranexamic acid]
+  arbutin:
+    label: Arbutin
+    what: "Fades dark spots by slowing pigment production."
+    exact: [alpha-arbutin, arbutin]
+  centella:
+    label: Centella
+    what: "Cica. Soothing and calming for irritated skin."
+    regex: ["^centella asiatica", "^madecassoside$", "^asiaticoside$"]
+  mineral_spf:
+    label: Mineral SPF filters
+    what: "Mineral UV filter (zinc oxide or titanium dioxide). Only protects as part of a tested sunscreen."
+    exact: [zinc oxide, titanium dioxide]
+  chemical_spf:
+    label: Chemical SPF filters
+    what: "UV filter that absorbs sunlight. Only protects as part of a tested sunscreen."
+    exact: [avobenzone, octinoxate, octisalate, homosalate, octocrylene, oxybenzone, ethylhexyl methoxycinnamate, ethylhexyl salicylate]

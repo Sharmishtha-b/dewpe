@@ -1,0 +1,342 @@
+# What ingredients do, in plain words: powers the ingredient checker on the website.
+#
+# Each ingredient gets the FIRST role below that matches it (so specific roles come before
+# generic ones like "plant extract"). Key actives (actives.yaml) and safety flags
+# (safety_lists.yaml) are shown on top of this, so they don't need a role here.
+#
+# Matching works like the other rule files: exact / contains / regex on normalised,
+# lowercase ingredient names (hyphens between letters are removed: "coco-glucoside" ->
+# "cocoglucoside").
+#
+# `avoid: true` roles can be put on a personal avoid list on the site, next to the safety
+# flags. Being avoidable isn't a judgement: people avoid silicones or sulfates for
+# preference or because their own skin dislikes them.
+
+roles:
+  - id: solvent
+    label: Base
+    what: The liquid the product is made in.
+    match:
+      exact: [water, aloe barbadensis leaf juice, aloe barbadensis leaf water]
+
+  - id: uv_filter
+    label: UV filter
+    what: Absorbs or reflects UV light. Only protects you as part of a tested sunscreen.
+    match:
+      exact: [zinc oxide, titanium dioxide, avobenzone, octinoxate, octisalate, homosalate,
+              octocrylene, oxybenzone, ethylhexyl methoxycinnamate, ethylhexyl salicylate,
+              ethylhexyl triazone, butyl methoxydibenzoylmethane, diethylhexyl butamido triazone,
+              tinosorb s, tinosorb m, bemotrizinol, bisoctrizole, drometrizole trisiloxane,
+              terephthalylidene dicamphor sulfonic acid, diethylamino hydroxybenzoyl hexyl benzoate,
+              methylene bis-benzotriazolyl tetramethylbutylphenol,
+              bis-ethylhexyloxyphenol methoxyphenyl triazine]
+
+  - id: sulfate
+    label: Sulfate cleanser
+    what: A strong foaming cleanser. Cleans well but can feel stripping on dry skin.
+    avoid: true
+    match:
+      exact: [sodium lauryl sulfate, sodium laureth sulfate, ammonium lauryl sulfate,
+              ammonium laureth sulfate, sodium coco sulfate, sodium myreth sulfate]
+
+  - id: surfactant
+    label: Cleansing agent
+    what: Lifts oil and dirt so water can rinse them away.
+    match:
+      regex:
+        - "(betaine|glucoside|isethionate|taurate|sarcosinate|glutamate|sulfosuccinate|amphoacetate|sultaine|cocoate|laurate)$"
+        - "^(sodium|potassium|disodium|tea) (cocoyl|lauroyl|myristoyl|lauryl|laureth)"
+        - "^potassium (cocoate|myristate|stearate|palmitate|laurate)$"
+
+  - id: silicone
+    label: Silicone
+    what: Gives a silky, smooth feel and helps hold moisture in.
+    avoid: true
+    match:
+      regex: ["(dimethicone|siloxane|methicone|silsesquioxane|dimethiconol)"]
+
+  - id: mineral_oil
+    label: Mineral oil / petrolatum
+    what: Seals moisture in very well (occlusive). Very gentle, but heavy on oily skin.
+    avoid: true
+    match:
+      exact: [mineral oil, paraffinum liquidum, petrolatum, paraffin, microcrystalline wax,
+              ozokerite, ceresin]
+
+  - id: paraben
+    label: Paraben (preservative)
+    what: Keeps the product free of bacteria and mould. Widely studied and permitted.
+    avoid: true
+    match:
+      regex: ["paraben$"]
+
+  - id: preservative
+    label: Preservative
+    what: Keeps the product free of bacteria and mould once it's open.
+    match:
+      exact: [phenoxyethanol, ethylhexylglycerin, sodium benzoate, potassium sorbate,
+              benzyl alcohol, chlorphenesin, dehydroacetic acid, sodium dehydroacetate,
+              sorbic acid, benzoic acid, caprylhydroxamic acid, glyceryl caprylate,
+              hydroxyacetophenone, o-cymen-5-ol, sodium anisate, sodium levulinate, levulinic acid,
+              p-anisic acid, polyaminopropyl biguanide]
+
+  - id: barrier
+    label: Barrier lipid
+    what: The same kinds of fats your skin barrier is made of; helps it hold on to water.
+    match:
+      exact: [cholesterol, phytosphingosine, sphingosine, stearic acid, palmitic acid,
+              linoleic acid, oleic acid, myristic acid, lauric acid]
+
+  - id: humectant
+    label: Humectant
+    what: Pulls water into the skin, so it feels hydrated and plump.
+    match:
+      exact: [glycerin, butylene glycol, propanediol, propylene glycol, pentylene glycol,
+              dipropylene glycol, hexylene glycol, "1,2-hexanediol", caprylyl glycol, sorbitol,
+              sodium pca, pca, urea, betaine, honey, trehalose, sodium lactate, glycereth-26,
+              methyl gluceth-20, erythritol, xylitol, glucose, fructose, sucrose, inositol,
+              hydroxyethyl urea, polyglutamic acid, sodium polyglutamate, saccharide isomerate,
+              tremella fuciformis polysaccharide, glyceryl glucoside, diglycerin, polyglycerin-3,
+              "1,3-propanediol", ethoxydiglycol, mannitol, maltitol]
+
+  - id: soothing
+    label: Soothing
+    what: Calms the skin and helps with redness or irritation.
+    match:
+      exact: [allantoin, bisabolol, panthenol, dipotassium glycyrrhizate, beta-glucan,
+              avena sativa kernel flour, colloidal oatmeal, avena sativa kernel extract,
+              aloe barbadensis leaf extract, madecassoside, asiaticoside, ectoin,
+              glycyrrhiza glabra root extract, camellia sinensis leaf extract,
+              chamomilla recutita flower extract]
+      regex: ["^centella asiatica", "^portulaca oleracea", "^calendula officinalis"]
+
+  - id: antioxidant
+    label: Antioxidant
+    what: Helps protect skin (and the formula) from damage by sunlight and pollution.
+    match:
+      exact: [tocopherol, tocopheryl acetate, ferulic acid, resveratrol, ubiquinone,
+              superoxide dismutase, astaxanthin, glutathione, bht, ergothioneine]
+
+  - id: fatty_alcohol
+    label: Fatty alcohol
+    what: Makes creams thick and soft. Not a drying alcohol.
+    match:
+      exact: [cetyl alcohol, cetearyl alcohol, stearyl alcohol, behenyl alcohol,
+              myristyl alcohol, arachidyl alcohol, lauryl alcohol, c20-22 alcohols]
+
+  - id: emulsifier
+    label: Emulsifier
+    what: Keeps oil and water mixed so the texture stays smooth.
+    match:
+      regex:
+        - "^(peg|ppg)-\\d+"
+        - "^polysorbate"
+        - "^(ceteareth|steareth|laureth|oleth|ceteth)-\\d+"
+        - "^polyglyceryl-\\d+"
+        - "^glyceryl (stearate|oleate|laurate|caprylate|isostearate)"
+        - "^sorbitan"
+        - "lecithin$"
+        - "^cetearyl (glucoside|olivate)$"
+        - "^sorbitan olivate$"
+        - "^(potassium|sodium) cetyl phosphate$"
+        - "^arachidyl glucoside$"
+
+  - id: thickener
+    label: Thickener / texture
+    what: Gives the product its texture (gel, cream, serum) and keeps it stable.
+    match:
+      regex:
+        - "gum$"
+        - "^carbomer"
+        - "acrylate"
+        - "acryloyldimethyltaurate"
+        - "cellulose$"
+        - "^sodium polyacrylate"
+        - "^polyacrylate"
+        - "^(silica|kaolin|bentonite|starch)"
+        - "starch$"
+        - "^agar$"
+        - "^carrageenan$"
+        - "^sclerotium gum"
+        - "^polymethyl methacrylate"
+        - "^nylon-\\d+"
+        - "crosspolymer$"
+        - "copolymer$"
+
+  - id: ph
+    label: pH adjuster
+    what: Sets the product's acidity so it works and is gentle on skin.
+    match:
+      exact: [sodium hydroxide, potassium hydroxide, citric acid, triethanolamine, tromethamine,
+              aminomethyl propanol, sodium citrate, arginine, sodium bicarbonate]
+
+  - id: chelator
+    label: Stabiliser
+    what: Binds metals in water so the formula stays stable and fresh.
+    match:
+      exact: [disodium edta, tetrasodium edta, edta, trisodium ethylenediamine disuccinate,
+              sodium phytate, phytic acid, tetrasodium glutamate diacetate, sodium gluconate,
+              trisodium edta, calcium disodium edta]
+
+  - id: emollient
+    label: Emollient
+    what: Softens and smooths skin, and helps keep it from drying out.
+    match:
+      exact: [squalane, squalene, caprylic/capric triglyceride, shea butter, lanolin,
+              butyrospermum parkii butter, isononyl isononanoate, isopropyl myristate,
+              isopropyl palmitate, coco-caprylate/caprate, cocoglycerides,
+              hydrogenated polyisobutene, isohexadecane, isododecane, dicaprylyl carbonate,
+              dicaprylyl ether, c12-15 alkyl benzoate, cetyl ethylhexanoate, ethylhexyl palmitate,
+              diisopropyl sebacate, isostearyl isostearate, octyldodecanol, hemisqualane,
+              coconut alkanes, c15-19 alkane, c13-15 alkane, undecane, tridecane, jojoba esters,
+              cera alba, beeswax, hydrogenated vegetable oil, triethylhexanoin]
+      regex: ["\\b(seed|kernel|fruit|nut|leaf|flower) oil$", "\\boil$", "\\bbutter$",
+              "\\b(wax|cera)$", "(palmitate|stearate|myristate|isostearate|ethylhexanoate|benzoate|caprylate|caprate|carbonate|adipate|succinate|lactate|citrate|malate)$"]
+
+  - id: colour
+    label: Colour / shimmer
+    what: Gives the product (or your skin) colour or glow. Doesn't do anything for skin.
+    match:
+      exact: [synthetic fluorphlogopite, caramel, calcium sodium borosilicate]
+      regex: ["^ci \\d+", "^iron oxides?", "^mica$", "^tin oxide$", "lake$", "^red \\d+",
+              "^yellow \\d+", "^blue \\d+", "^chromium"]
+
+  # Second-pass roles for common ingredients the groups above miss.
+  - id: humectant
+    label: Humectant
+    what: Pulls water into the skin, so it feels hydrated and plump.
+    match:
+      exact: [methylpropanediol, isopentyldiol, sodium acetylated hyaluronate,
+              hydroxypropyltrimonium hyaluronate, anhydroxylitol, acetyl glucosamine, pantolactone,
+              biosaccharide gum-1, dimethyl isosorbide, hydroxypropyl cyclodextrin]
+
+  - id: emollient
+    label: Emollient
+    what: Softens and smooths skin, and helps keep it from drying out.
+    match:
+      exact: [hydrogenated polydecene, c13-14 isoparaffin, polyisobutene, polybutene,
+              neopentyl glycol diheptanoate, isodecyl neopentanoate, cetearyl isononanoate,
+              triheptanoin, c9-12 alkane, c10-18 triglycerides, tribehenin, glyceryl behenate,
+              bisdiglyceryl polyacyladipate-2, hydrogenated cocoglycerides, hydrolyzed jojoba esters]
+
+  - id: barrier
+    label: Barrier lipid
+    what: The same kinds of fats your skin barrier is made of; helps it hold on to water.
+    match:
+      exact: [phytosterols, linolenic acid, isostearic acid, phospholipids, caprylic acid]
+
+  - id: fatty_alcohol
+    label: Fatty alcohol
+    what: Makes creams thick and soft. Not a drying alcohol.
+    match:
+      exact: [c14-22 alcohols, c12-20 alkyl glucoside]
+
+  - id: thickener
+    label: Thickener / texture
+    what: Gives the product its texture (gel, cream, serum) and keeps it stable.
+    match:
+      exact: [polyacrylamide, polyethylene, disteardimonium hectorite, magnesium aluminum silicate,
+              alumina, aluminum hydroxide, talc, pullulan, algin, maltodextrin, dextrin,
+              polyhydroxystearic acid, hydrated silica, sodium chloride]
+      regex: ["starch", "silica$", "^stearalkonium"]
+
+  - id: film_former
+    label: Film former
+    what: Leaves a light film that holds the product in place or smooths the surface.
+    match:
+      regex: ["^polyquaternium-\\d+", "^pvp$", "^polysilicone-\\d+", "silane$", "^vp/"]
+
+  - id: emulsifier
+    label: Emulsifier
+    what: Keeps oil and water mixed so the texture stays smooth.
+    match:
+      regex: ["pareth-\\d+$"]
+
+  - id: surfactant
+    label: Cleansing agent
+    what: Lifts oil and dirt so water can rinse them away.
+    match:
+      exact: [disodium cocoamphodiacetate, sodium c14-16 olefin sulfonate]
+
+  - id: preservative
+    label: Preservative
+    what: Keeps the product free of bacteria and mould once it's open.
+    match:
+      exact: [phenethyl alcohol, iodopropynyl butylcarbamate, sodium metabisulfite]
+
+  - id: uv_filter
+    label: UV filter
+    what: Absorbs or reflects UV light. Only protects you as part of a tested sunscreen.
+    match:
+      exact: [phenylbenzimidazole sulfonic acid, benzophenone-3, butyloctyl salicylate]
+
+  - id: ph
+    label: pH adjuster
+    what: Sets the product's acidity so it works and is gentle on skin.
+    match:
+      exact: [malic acid, disodium phosphate, sodium phosphate, potassium phosphate]
+
+  - id: soothing
+    label: Soothing
+    what: Calms the skin and helps with redness or irritation.
+    match:
+      exact: [madecassic acid, asiatic acid, hamamelis virginiana water, dimethyl sulfone]
+
+  - id: mineral
+    label: Mineral
+    what: Minerals such as zinc and magnesium; zinc is often used for oily, spot-prone skin.
+    match:
+      exact: [zinc pca, zinc gluconate, copper gluconate, magnesium sulfate, calcium gluconate,
+              magnesium aspartate, zinc sulfate, sea water, sea salt]
+
+  - id: conditioning
+    label: Skin conditioner
+    what: Adenosine is used for smoothing fine lines; caffeine for puffiness and dark circles.
+    match:
+      exact: [adenosine, caffeine]
+
+  - id: tanning
+    label: Self-tanning agent
+    what: Reacts with the top layer of skin to give a temporary tan.
+    match:
+      exact: [dihydroxyacetone, erythrulose]
+
+  - id: enzyme
+    label: Enzyme exfoliant
+    what: Gently loosens dead skin cells; milder than acids.
+    match:
+      exact: [papain, bromelain, subtilisin]
+
+  - id: biotic
+    label: Prebiotic / ferment
+    what: Food for the skin's friendly bacteria, or a fermented ingredient.
+    match:
+      exact: [inulin, fructooligosaccharides, alphaglucan oligosaccharide, lactobacillus]
+
+  - id: flavour
+    label: Flavour
+    what: Taste or scent in lip products.
+    match:
+      exact: [aroma, flavor, sodium saccharin, stevia rebaudiana leaf extract]
+
+  - id: amino
+    label: Amino acid / protein
+    what: Building blocks of the skin's own moisturising factors; mild hydration.
+    match:
+      exact: [collagen, soluble collagen, hydrolyzed rice protein]
+
+  - id: extract
+    label: Plant extract
+    what: Usually a small amount. Some are soothing or antioxidant; many are mostly there
+          for the label.
+    match:
+      regex: ["extract$", "\\bferment\\b", "filtrate$", "\\b(flower|leaf|root|fruit) water$",
+              "\\bpowder$", "\\bjuice$", "\\bcallus\\b", "lysate$"]
+
+  - id: amino
+    label: Amino acid / peptide-like
+    what: Building blocks of the skin's own moisturising factors; mild hydration.
+    match:
+      exact: [alanine, glycine, serine, valine, isoleucine, proline, threonine, histidine,
+              phenylalanine, glutamic acid, aspartic acid, lysine, leucine, tyrosine,
+              hydrolyzed collagen, hydrolyzed silk, hydrolyzed wheat protein]

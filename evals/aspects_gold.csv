@@ -1,0 +1,43 @@
+﻿item_id,label,reviewed,aspect,sentence,product,review_id
+1,pos,y,oil_control,"Unless your skin is naturally very moist/oily, I'd say to carry this around with you during the day, so you can touch up a few dry spots here-and-there.",KORRES - Greek Yoghurt Nourishing Probiotic Gel-Cream,238530
+2,pos,y,value,"Pro tip: a little goes a long way, I definitely find myself having to apply less than other creams.",Kiehl's Since 1851 - Mini Ultra Facial Moisturizing Cream with Squalane,308363
+3,pos,y,oil_control,I've been using it a couple of days and my skin is glowy in the morning without being oily or greasy.,OLEHENRIKSEN - Glow Cycle Retin-ALT Power Serum,570715
+4,neg,y,hydration,If my skin wasnt so dry i would have continued using this product,Origins - Checks and Balances Frothy Face Wash,213427
+5,pos,y,hydration,It makes my skin feel clean without feeling stripped of its moisture.,Glow Recipe - Avocado Ceramide Moisture Barrier Cleanser,841001
+6,pos,y,oil_control,It makes my face feel refreshed and moisturized without looking gross and oily.,Peter Thomas Roth - Mini Water Drench  Hyaluronic Hydrating Moisturizer SPF 45,784338
+7,pos,y,scent,I don't find the scent overpowering; I think it is very pleasant.,KORRES - Wild Rose Night-Brightening Sleeping Facial,525346
+8,pos,y,oil_control,It doesn't leave a greasy feel to my skin.,Sulwhasoo - Mini First Care Activating Serum,719759
+9,off,y,irritation,"If it does, I just put on some of the Redness Solutions Cream and cover with the Redness Solutions base.",CLINIQUE - Redness Solutions Soothing Cleanser,1018908
+10,neutral,y,oil_control,"I have more oil prone skin and I find that at twice a week, it's perfect.",Tatcha - The Rice Polish Foaming Enzyme Powder,447774
+11,pos,y,irritation,Tretinon has made my skin so sensitive to foundations and this is my go to daily no make up look with light-medium coverage!,Paula's Choice - RESIST Super-Light Daily Wrinkle Defense SPF 30,605471
+12,off,y,texture,I am picky about products for my face and gave up on even trying for 50 years because everything I put on my face back then was so heavy it made me feel like I was melting.,The INKEY List - Collagen Booster Firming Peptide Serum,858374
+13,neutral,y,value,"I was hesitant to try this due to the price but also I have sensitive, oily skin.",Dr. Jart+ - Cicapair Tiger Grass Color Correcting Treatment SPF 30,101046
+14,neg,y,texture,Once you use a certain amount of the product it dispenses oil before the cleanser itself -kind of like when ketchup comes out watery at first.,The INKEY List - Oat Cleansing Balm,245864
+15,neutral,y,hydration,I'm not sure if it's helping my texture yet but I love it as a hydrating daytime oil.,KORRES - Santorini Grape Velvet Skin Drink,945273
+16,neg,y,hydration,It's not giving me any hydration.,The Ordinary - Hyaluronic Acid 2% + B5 Hydrating Serum,179435
+17,neutral,y,breakouts,"I have normal-oily skin that is prone to break out, especially cystic, hormonal acne around my chin and cheeks.",First Aid Beauty - Deep Cleanser with Red Clay,680279
+18,neutral,y,texture,"Love that this contains 2% salicylic acid- great for fighting acne, while the formula manages to be non-drying and non-irritating.",CLINIQUE - Acne Solutions Cleansing Foam,690428
+19,pos,y,value,"It's definitely priced a bit higher, but the quality of the product matches that.",SK-II - Facial Treatment Essence (Pitera Essence),263593
+20,pos,y,texture,The texture is extremely creamy and light weight.,fresh - Tea Elixir Niacinamide & Hyaluronic Acid Anti-Aging Serum,423372
+21,pos,y,breakouts,"I've had no problems with excess drying, it helps some with my acne.",CLINIQUE - Acne Solutions Clarifying Lotion,703721
+22,pos,y,hydration,The product keeps my skin moisturized all day and night without clogging my pores.,Estée Lauder - Advanced Night Repair Eye Concentrate Matrix Synchronized Multi-Recovery Complex,666010
+23,neg,y,breakouts,I started breaking out more because of wearing a mask.,Paula's Choice - Hyaluronic Acid Booster,639911
+24,off,y,scent,So many cosmetics brands are making a point to use more natural fragrances (if at all) and so far no migraines!,IT Cosmetics - Confidence in Your Beauty Sleep Night Cream,952632
+25,neutral,y,breakouts,"For anyone wondering, I do follow it up with an actual cleanser because I am prone to breakouts.",CLINIQUE - Mini Take The Day Off Cleansing Balm Makeup Remover,156548
+26,pos,y,breakouts,This is one of the best acne treatments I've ever had!!!!!,CLINIQUE - Exfoliating Face Scrub,587214
+27,pos,y,value,These are amazing even though they are pricey.,Dr. Dennis Gross Skincare - Alpha Beta Universal Daily Peel Pads,534614
+28,neutral,y,texture,It's a heavy cream but feels light when you put it on.,MILK MAKEUP - Vegan Milk Moisturizer,462873
+29,pos,y,breakouts,"I had little bumps on my forehead that were just not going away with physical exfoliation and my regular cleanser, but these pads made them completely disappear in under a week!",Peter Thomas Roth - Goodbye Acne  Max Complexion Correction Pads,498995
+30,pos,y,value,A little goes a long way so it's well worth the price!,DAMDAM - Nomad’s Cream Purifying & Exfoliating AHA Cleanser,1063685
+31,pos,y,scent,"Nice feel and no smell, almost feels like you're just putting water on your face.",Tatcha - The Essence Skincare Boosting Treatment,311759
+32,neg,y,value,It feels nice after applying it but I don't think it is worth the hype.,Peter Thomas Roth - FIRMx Exfoliating Peel Gel,455502
+33,neg,y,scent,It has a very strong chemical smell and kind of a greasy texture.,Supergoop! - Every. Single. Face. Watery Lotion SPF 50,985694
+34,neg,y,oil_control,It just kept getting worse and either my skin would be too oily or super dry.,Sunday Riley - U.F.O. Salicylic Acid BHA Acne Treatment Face Oil,361002
+35,neg,y,hydration,It dried out my skin and I felt a slight burn upon applying this to my skin.,First Aid Beauty - Ultra Repair Oil-Control Moisturizer,1018236
+36,neutral,y,texture,The cream is thicker than the other product they have which is the lotion.,Shiseido - Ultimate Sun Protector Cream SPF 50+ Face Sunscreen,849287
+37,neutral,y,irritation,My face is naturally pink/red from the acne so this helps my skin look even!,Dr. Jart+ - Mini Cicapair Tiger Grass Color Correcting Treatment SPF 30,110622
+38,off,y,irritation,I'm on accutane so most of my acne is gone but i had so much scarring and redness it was unreal and a couple pimples still.,Sunday Riley - Good Genes All-In-One AHA Lactic Acid Treatment,95077
+39,neg,y,irritation,"I don't have too much redness, but I'm still underwhelmed at the results.",Dr. Jart+ - Cicapair Tiger Grass Color Correcting Treatment SPF 30,97744
+40,neg,y,scent,"Also, it contains a fragrance that I don't like.",KORRES - Santorini Grape Poreless Skin Cream,227099
+41,pos,y,irritation,"It has definitely reduced my redness, controlled my oiliness just like the description says.",Kiehl's Since 1851 - Calendula Herbal Extract Alcohol Free Toner,1065050
+42,neg,y,scent,"it smells terrible, like those old herbal cough drops my grandpa used to take fishing with him.",Sunday Riley - Power Couple Advanced Retinol and Lactic Acid Duo,506350

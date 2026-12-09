@@ -1,0 +1,288 @@
+# What reviewers talk about, and how to tell if they liked it.
+#
+# Patterns are regex fragments, matched on lower-cased text, one clause at a time
+# (clauses are split on "but", "however", "although", ";").
+#   mention:  the clause is about this aspect (cues below count as mentions too)
+#   positive / negative: aspect-specific cues. A negator up to 4 words before a cue flips it
+#     ("didn't break me out" = positive). Longer cues win when they overlap
+#     ("reduced my redness" beats "redness").
+# If a clause mentions an aspect but has no cue, generic words ("love", "disappointed") decide.
+# "dry skin", "oily skin" etc. are removed first: describing your skin isn't a review of it.
+
+aspects:
+  hydration:
+    label: Hydration
+    mention:
+      - 'hydrat\w*'
+      - 'moistur(?!i[sz]ers?\b)\w*'
+      - 'dry\w*'
+      - 'dried'
+      - 'parched'
+      - 'dehydrat\w*'
+    positive:
+      - 'hydrat(?:ing|ed|es|ion)\b'
+      - 'moisturi[sz](?:ing|ed|es)\b'
+      - 'plump(?:ing|ed|s|er|ness)?\b'
+      - 'dewy'
+      - 'nourish(?:ing|ed|es)?\b'
+      - 'quench(?:ing|ed|es)?\b'
+      - 'supple'
+      - 'soft(?:er|ness)?\b'
+    negative:
+      - 'dr(?:ied|ies|ying)\s+(?:\w+\s+){0,2}?out\b'
+      - 'drying\b'
+      - '(?:left|leaves?|leaving|made|makes|felt|feels?|feeling)\s+(?:\w+\s+){0,3}?(?:dry|tight|flaky|parched|dehydrated)\b'
+      - 'tight(?:ness)?\b'
+      - 'flak(?:y|es|ing|iness)\b'
+      - 'dry (?:patches|spots|flakes)'
+      - 'dryness'
+
+  texture:
+    label: Texture & feel
+    mention:
+      - 'texture'
+      - 'consistency'
+      - 'formula(?:tion)?\b'
+      - 'absorb\w*'
+      - 'thick\w*'
+      - 'thin\b'
+      - 'runny'
+      - 'watery'
+      - 'slippery'
+    positive:
+      - 'light\s?-?weight'
+      - 'absorb(?:s|ed|ing)?\s+(?:\w+\s+)?(?:quickly|fast|well|easily|instantly|right away|immediately|nicely|beautifully|in)\b'
+      - 'sinks?\s+(?:right\s+)?in'
+      - 'non[- ]?(?:greasy|sticky|oily)'
+      - 'silky'
+      - 'velvety'
+      - 'creamy'
+      - 'melts?\b'
+      - 'goes on smooth'
+      - 'spreads?\s+(?:\w+\s+)?(?:easily|well|nicely|smoothly)'
+      - '(?:wears?|works?|sits?)\s+(?:\w+\s+)?(?:well|nicely|great|perfectly|beautifully)\s+under makeup'
+      - 'layers?\s+(?:\w+\s+)?well'
+    negative:
+      - 'greas(?:y|iness)'
+      - 'stick(?:y|iness)'
+      - 'tack(?:y|iness)'
+      - 'heavy\b'
+      - 'pill(?:s|ed|ing)?\b'
+      - 'residue'
+      - '\bfilm\b'
+      - 'slimy'
+      - 'gritty'
+      - 'clump\w*'
+      - 'sits on top'
+      - 'hard to (?:spread|rub in|blend|absorb)'
+      - 'oily (?:film|residue|feel(?:ing)?)'
+
+  breakouts:
+    label: Breakouts
+    mention:
+      - 'acne'
+      - 'blemish\w*'
+      - 'blackheads?'
+      - 'comedogenic'
+    positive:
+      - 'clear(?:ed|s|ing|er)?\s+(?:up\s+)?(?:my\s+)?(?:skin|acne|breakouts?|pimples?|blemishes|face|complexion|pores|blackheads)'
+      - 'non[- ]?comedogenic'
+      - 'fewer\s+(?:breakouts|pimples|blemishes|blackheads)'
+      - '(?:acne|break\s?outs?|pimples?|blemishes|blackheads|zits)\s+(?:\w+\s+)?(?:went|go|gone|disappear\w*|heal\w*|clear\w*|calm\w*|dried up|shrunk|reduced)'
+      - 'heal(?:s|ed|ing)?\s+(?:my\s+)?(?:acne|pimples?|blemish\w*|breakouts?|zits?)'
+      - 'help(?:s|ed)?\s+(?:with\s+)?(?:my\s+)?(?:acne|break\s?outs?|blemishes|blackheads|pimples)'
+      - '(?:gets?|got) rid of\s+(?:my\s+)?(?:acne|pimples?|break\s?outs?|blackheads|blemishes)'
+    negative:
+      - 'break\s?outs?\b'
+      - 'br(?:oke|eaks?|eaking)\s+(?:me\s+)?out'
+      - 'pimples?'
+      - 'zits?\b'
+      - 'clog(?:s|ged|ging)?\b'
+      - 'cyst(?:s|ic)?\b'
+      - 'whiteheads?'
+      - 'purg(?:e|ed|es|ing)\b'
+      - 'bumps'
+      - 'congest(?:ed|ion)'
+
+  irritation:
+    label: Irritation
+    mention:
+      - 'sensitiv\w*'
+      - 'tingl\w*'
+    positive:
+      - 'gentle'
+      - 'calm(?:s|ed|ing)?\b'
+      - 'sooth(?:e|es|ed|ing)\b'
+      - '(?:reduc\w*|less|took away|got rid of|help\w*(?: with)?|lessen\w*|minimi[sz]\w*|fad\w*|calm\w*|sooth\w*)\s+(?:\w+\s+){0,2}?(?:redness|irritation|inflammation|rosacea)'
+      - '(?:cover(?:s|ed|ing)?|hid(?:e|es|ing)|conceal\w*|neutrali[sz]\w*|tone[sd]? down|correct\w*)\s+(?:up\s+)?(?:\w+\s+){0,2}?redness'
+    negative:
+      - 'irritat(?:ed|ing|ion|es|e)\b'
+      - 'burn(?:ed|ing|s|t)?\b'
+      - 'sting(?:s|ing)?\b'
+      - 'itch(?:y|ing|ed|iness)?\b'
+      - 'rash(?:es)?\b'
+      - '(?:allergic\s+)?reaction'
+      - 'allergic'
+      - 'hives'
+      - 'inflam\w*'
+      - 'red(?:ness)?\b'
+      - 'harsh'
+      - 'swell\w*|swollen'
+
+  scent:
+    label: Scent
+    mention:
+      - 'scent\w*'
+      - 'smell\w*'
+      - 'fragran\w*'
+      - 'perfum\w*'
+      - 'odou?r\w*'
+      - 'aroma\w*'
+    positive:
+      - '(?:smells?|scent(?:ed)?|fragrance|aroma)\s+(?:is\s+|was\s+)?(?:\w+\s+)?(?:good|great|amazing|lovely|nice|heavenly|divine|fresh|clean|delicious|wonderful|incredible|beautiful|yummy|pleasant|like heaven)'
+      - '(?:love|adore|like|enjoy)\s+(?:\w+\s+)?(?:the|its|this)\s+(?:\w+\s+)?(?:scent|smell|fragrance)'
+      - '(?:light|subtle|pleasant|fresh|lovely|nice|beautiful|amazing|great|delicious|clean|faint|mild|soft)\s+(?:\w+\s+)?(?:scent|smell|fragrance|aroma)'
+      - '(?:fragrance|scent|smell)[- ]free'
+      - 'unscented'
+      - 'no (?:added\s+)?(?:scent|smell|fragrance)'
+    negative:
+      - '(?:strong|overpowering|chemical|weird|strange|funky|funny|gross|awful|terrible|horrible|bad|off|sour|rancid|harsh|artificial|medicinal|unpleasant|odd|musty|fishy|nasty|potent|intense|plastic(?:ky)?)\s+(?:\w+\s+)?(?:scent|smell|fragrance|odou?r)'
+      - 'smells?\s+(?:\w+\s+)?(?:bad|awful|weird|terrible|horrible|gross|funny|strange|off|sour|rancid|like (?:chemicals?|glue|plastic|feet|paint|vinegar|sunscreen|play[- ]?doh|crayons?|dirt|fish|cigarettes?|alcohol|bug spray))'
+      - 'stinks?\b'
+      - 'headaches?'
+      - '(?:scent|smell|fragrance|odou?r)\s+(?:is|was|can be|gets|got)?\s*(?:\w+\s+)?(?:too\s+|so\s+|very\s+|really\s+|super\s+)?(?:strong|overpowering|chemical|weird|strange|gross|awful|terrible|horrible|bad|off|sour|rancid|harsh|artificial|medicinal|unpleasant|odd|musty|fishy|nasty|potent|intense|perfumey)\b'
+      - '(?:heavily|strongly|overly)\s+(?:scented|fragranced|perfumed)'
+      - 'perfumey'
+
+  oil_control:
+    label: Oil control
+    mention:
+      - 'oil(?:y|iness)\b'
+      - 'shin(?:e|y|iness)\b'
+      - 'sebum'
+      - 't[- ]?zone'
+    positive:
+      - 'matt(?:e|ifying|ifies|ified)\b'
+      - 'control(?:s|led|ling)?\s+(?:\w+\s+)?(?:oil|shine|sebum|oiliness)'
+      - '(?:less|reduced?|reduces|reducing|minimal|absorbs?|soaks? up|cuts? down on)\s+(?:\w+\s+)?(?:oil|shine|sebum|oiliness)\b'
+      - 'shine[- ]free'
+      - 'keeps?\s+(?:me|my skin|my face)\s+(?:matte|shine[- ]free)'
+    negative:
+      - '(?:made|makes|make|left|leave|leaves|leaving|got|gets|looked|looks|feel|feels|felt|became|become)\s+(?:me\s+|my (?:skin|face)\s+)?(?:look\s+|feel\s+)?(?:\w+\s+)?(?:oily|shiny|greasy)\b'
+      - 'oil slick'
+      - '(?:more|extra|excess)\s+(?:oil|shine|sebum)\b'
+      - 'too shiny'
+
+  value:
+    label: Value
+    mention:
+      - 'pric\w*'
+      - 'expensive'
+      - 'cheap\w*'
+      - '\bworth'
+      - 'money'
+      - '\bcost\w*'
+      - 'splurge'
+      - 'dollars?'
+      - '\$\s?\d+'
+      - 'value'
+      - 'afford\w*'
+      - 'budget'
+    positive:
+      - 'worth\s+(?:it|every|the\s+(?:price|money|splurge|investment|hype|cost)|buying|its price)'
+      - '(?:good|great|excellent|amazing)\s+(?:\w+\s+)?value'
+      - 'bang for (?:your|my|the) buck'
+      - 'affordable'
+      - 'reasonabl[ey]\s+priced'
+      - 'lasts?\s+(?:\w+\s+)?(?:forever|a long time|months|ages)'
+      - 'a little (?:bit )?goes a long way'
+    negative:
+      - 'not worth'
+      - 'over[- ]?priced'
+      - 'waste of (?:money|\$)'
+      - 'too (?:expensive|pricey|much money)'
+      - 'rip[- ]?off'
+      - '(?:so|very|super|really|kinda|kind of|quite)\s+(?:expensive|pricey)'
+      - 'tiny (?:bottle|jar|tube|amount)'
+      - 'runs? out (?:so |too )?(?:fast|quickly)'
+      - 'steep'
+      - 'pricey'
+      - 'expensive'
+      - 'drugstore\s+(?:\w+\s+){0,4}?(?:just as good|same|better|similar|works)'
+      - '(?:just as good|the same|better|similar)\s+(?:\w+\s+){0,5}?(?:for|at)\s+(?:a\s+)?(?:lower|cheaper|fraction|half)'
+
+# When a clause mentions an aspect but has no cue for it.
+generic:
+  positive:
+    - 'lov(?:e|ed|es|ing)\b'
+    - 'great'
+    - 'amazing'
+    - 'perfect\w*'
+    - '\bbest\b'
+    - 'awesome'
+    - 'fantastic'
+    - 'wonderful'
+    - 'excellent'
+    - 'recommend\w*'
+    - 'holy grail'
+    - 'obsessed'
+    - 'favou?rite'
+    - 'impressed'
+    - 'works?\b'
+    - 'worked'
+    - '\bnice\b'
+    - '\bgood\b'
+    - 'beautiful\w*'
+    - 'incredible'
+    - 'lovely'
+    - 'help(?:s|ed|ful)?\b'
+    - 'improv\w*'
+    - 'better'
+    - 'saved'
+  negative:
+    - 'hat(?:e|ed|es)\b'
+    - 'terrible'
+    - 'awful'
+    - 'worst'
+    - 'disappoint\w*'
+    - 'waste'
+    - 'horrible'
+    - 'return(?:ed|ing)\b'
+    - 'unfortunately'
+    - 'sadly'
+    - '\bbad\b'
+    - '\bmeh\b'
+    - 'useless'
+    - 'regret\w*'
+    - 'worse'
+    - 'gross'
+    - 'annoying'
+    - 'downside'
+    - 'problem'
+
+# A cue after one of these, in the same clause, is a hypothetical ("I was worried it would
+# break me out"). It only counts if the next clause settles it ("...but it didn't").
+hypothetical:
+  - 'worr(?:y|ied|ies)'
+  - 'afraid'
+  - 'scared'
+  - 'nervous'
+  - 'fear\w*'
+  - 'concerned'
+  - 'expect\w*'
+  - 'thought'
+  - 'hop(?:e|ed|ing)\b'
+  - '\bwould\b'
+  - '\bmight\b'
+  - '\bcould\b'
+  - '\bif\b'
+
+# Habit words frame worries only ("I usually break out from these"), not praise.
+habitual:
+  - 'usually'
+  - 'normally'
+  - 'typically'
+  - 'tends? to'
+  - 'prone'
+  - 'always'
+  - '(?:other|most|many) (?:products|moisturizers|serums|sunscreens|creams|cleansers)'

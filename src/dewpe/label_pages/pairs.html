@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dewpe · dupe or nah?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#191919; --ink2:#666; --line:#e6e6e6; --bg:#fafaf7; --card:#fff;
+          --shared:#e8f1fc; --sharedInk:#1a5fb4; --accent:#257de0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+         color:var(--ink); background:var(--bg); }
+  header { padding:18px 28px 10px; display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  h1 { font-size:20px; margin:0; }
+  .tag { color:var(--ink2); }
+  .bar { height:4px; background:var(--line); margin:0 28px; border-radius:2px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--accent); transition:width .2s; }
+  .meta { padding:12px 28px 0; color:var(--ink2); }
+  .meta b { color:var(--ink); }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; padding:14px 28px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .who { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink2); }
+  .name { font-size:17px; font-weight:600; margin:4px 0 2px; }
+  .price { color:var(--ink2); margin-bottom:10px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .chip { font-size:12px; border:1px solid var(--line); border-radius:999px; padding:2px 9px; color:var(--ink2); }
+  ol { margin:0; padding-left:24px; columns:2; column-gap:22px; font-size:13.5px; }
+  li { break-inside:avoid; padding:1px 0; }
+  li.shared { color:var(--sharedInk); font-weight:600; }
+  li.shared::marker { color:var(--sharedInk); }
+  li.more { display:none; }
+  .showall li.more { display:list-item; }
+  .toggle { margin-top:8px; font-size:13px; background:none; border:0; color:var(--accent); cursor:pointer; padding:0; }
+  .legend { font-size:12.5px; color:var(--ink2); padding:0 28px; }
+  .legend span { color:var(--sharedInk); font-weight:600; }
+  .actions { position:sticky; bottom:0; background:linear-gradient(transparent, var(--bg) 30%);
+             padding:22px 28px 20px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .vote { font-size:16px; padding:12px 22px; border-radius:10px; border:1.5px solid var(--line);
+          background:var(--card); cursor:pointer; min-width:150px; text-align:left; }
+  .vote small { display:block; font-size:12px; color:var(--ink2); }
+  .vote:hover { border-color:var(--ink2); }
+  .vote.on { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent) inset; }
+  .nav { margin-left:auto; display:flex; gap:8px; }
+  .nav button { font-size:14px; padding:8px 14px; border-radius:8px; border:1px solid var(--line);
+                background:var(--card); cursor:pointer; }
+  .nav button:disabled { opacity:.4; cursor:default; }
+  .done { text-align:center; padding:80px 20px; }
+  .done h2 { font-size:28px; margin:0 0 8px; }
+  .err { color:#b42318; padding:0 28px; }
+  @media (max-width: 820px) { .pair { grid-template-columns:1fr; } ol { columns:1; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>dupe or nah? 💅</h1>
+  <span class="tag">Judge on: overlap · order · actives · texture/format · what it's for. Gut call is fine.</span>
+</header>
+<div class="bar"><div id="progress"></div></div>
+<div id="app"></div>
+
+<script>
+const PAIRS = __ITEMS__;
+const VOTES = [
+  ["dupe",  "✅ Dupe",  "basically the same product"],
+  ["close", "🟡 Close", "same idea, something's off"],
+  ["nope",  "❌ Nope",  "not the same product"],
+];
+let idx = Math.max(0, PAIRS.findIndex(p => !p.label));
+if (PAIRS.every(p => p.label)) idx = PAIRS.length;
+let error = "";
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money = x => "$" + (Number.isInteger(x) ? x : x.toFixed(2));
+
+function card(side, who, other) {
+  const shared = new Set(other.ingredients);
+  const items = side.ingredients.map((ing, i) =>
+    `<li class="${shared.has(ing) ? "shared" : ""} ${i >= 15 ? "more" : ""}">${esc(ing)}</li>`).join("");
+  const extra = side.ingredients.length - 15;
+  return `<div class="card">
+    <div class="who">${who}</div>
+    <div class="name">${esc(side.name)}</div>
+    <div class="price">${money(side.price)}${side.size ? " · " + esc(side.size) : ""}</div>
+    ${side.highlights.length ? `<div class="chips">${side.highlights.map(h => `<span class="chip">${esc(h)}</span>`).join("")}</div>` : ""}
+    <ol>${items}</ol>
+    ${extra > 0 ? `<button class="toggle" onclick="this.parentNode.classList.toggle('showall'); this.textContent = this.parentNode.classList.contains('showall') ? 'show less' : '+ ${extra} more'">+ ${extra} more</button>` : ""}
+  </div>`;
+}
+
+function render() {
+  const n = PAIRS.length, labelled = PAIRS.filter(p => p.label).length;
+  document.getElementById("progress").style.width = (100 * labelled / n) + "%";
+  const app = document.getElementById("app");
+  if (idx >= n) {
+    app.innerHTML = `<div class="done"><h2>all ${n} done 🎉</h2>
+      <p>Labels are saved. Go tell Claude “done”.</p>
+      <p><button class="vote" onclick="idx=0; render()">← review my answers</button></p></div>`;
+    return;
+  }
+  const p = PAIRS[idx];
+  app.innerHTML = `
+    <div class="meta"><b>Pair ${idx + 1} of ${n}</b> · ${esc(p.category)} · dupe is <b>${p.savings_pct}% cheaper per ml</b></div>
+    <div class="pair">${card(p.original, "original", p.dupe)}${card(p.dupe, "the cheaper one", p.original)}</div>
+    <div class="legend"><span>blue</span> = in both products. Lists are in label order (roughly most → least).</div>
+    ${error ? `<div class="err">${esc(error)}</div>` : ""}
+    <div class="actions">
+      ${VOTES.map(([v, t, s], k) => `<button class="vote ${p.label === v ? "on" : ""}" onclick="vote('${v}')">${t} <small>${s} · key ${k + 1}</small></button>`).join("")}
+      <div class="nav">
+        <button onclick="go(-1)" ${idx === 0 ? "disabled" : ""}>← back</button>
+        <button onclick="go(1)">skip →</button>
+      </div>
+    </div>`;
+}
+
+async function vote(label) {
+  const p = PAIRS[idx];
+  try {
+    const r = await fetch("/label", {method: "POST", headers: {"Content-Type": "application/json"},
+                                      body: JSON.stringify({id: p.id, label})});
+    if (!r.ok) throw new Error(await r.text());
+    p.label = label; error = "";
+    const next = PAIRS.findIndex((q, i) => i > idx && !q.label);
+    idx = next === -1 ? (PAIRS.every(q => q.label) ? PAIRS.length : idx + 1) : next;
+  } catch (e) { error = "Couldn't save that one (" + e.message + "). Is the label server still running?"; }
+  render(); window.scrollTo(0, 0);
+}
+
+function go(step) { idx = Math.min(PAIRS.length, Math.max(0, idx + step)); error = ""; render(); window.scrollTo(0, 0); }
+
+document.addEventListener("keydown", e => {
+  if (idx >= PAIRS.length || e.target.tagName === "INPUT") return;
+  if (["1", "2", "3"].includes(e.key)) vote(VOTES[+e.key - 1][0]);
+  if (e.key === "ArrowLeft") go(-1);
+  if (e.key === "ArrowRight") go(1);
+});
+render();
+</script>
+</body>
+</html>
