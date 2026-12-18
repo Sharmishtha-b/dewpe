@@ -15,7 +15,7 @@ SITE = ROOT / "site"
 
 
 def git(*args: str, cwd: Path = ROOT) -> str:
-    return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+    return subprocess.run(["git", *args], cwd=cwd, check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
 
 
 def main() -> None:
@@ -32,7 +32,8 @@ def main() -> None:
         git("-c", "core.autocrlf=false", "add", "-A", cwd=out)
         git("commit", "-q", "-m", f"Site {date.today().isoformat()}", cwd=out)
         # gh-pages only ever holds built files, so replacing it is fine
-        git("push", "-q", "--force", remote, "gh-pages", cwd=out)
+        # the default buffer is too small to send this many files in one go
+        git("-c", "http.postBuffer=268435456", "push", "--force", remote, "gh-pages", cwd=out)
     print("Pushed. GitHub Pages takes a minute or two to update.")
 
 
