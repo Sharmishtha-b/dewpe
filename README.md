@@ -2,6 +2,8 @@
 
 > same glow, smaller price.
 
+**Try it:** https://sharmishtha-b.github.io/dewpe/
+
 Dewpe finds cheaper skincare with near-identical ingredients, flags anything sketchy a "dupe" sneaks in, and tells you what people with *your* skin type actually say about a product.
 
 **Status:** Phase 3.5: a cute static website with 15.9k products (Sephora + Skinsort), dupes for 87% of non-budget products, an ingredient checker with an avoid list, a routine shelf with clash warnings, side-by-side compare and shop by need. No server needed. Phase 2: a skin-type advisor over 1.09M reviews (7 aspects). Blind check: it finds the right aspect 93% of the time, but its positive/negative calls (56%) are no better than star ratings yet. Phase 1: dupe finder v1 with a five-check "dupe report card".
@@ -58,6 +60,7 @@ python -m dewpe.reviews.summary          # per product x skin type x aspect + qu
 python -m dewpe.catalog.build           # Sephora + Skinsort -> data/processed/catalog.parquet
 python -m dewpe.web.export              # website data -> site/data/ (~3 min)
 python -m http.server 8600 --directory site   # the website, at http://localhost:8600
+python scripts/deploy.py                 # put the website online (gh-pages branch)
 jupyter lab                              # notebooks 01_explore ... 04_skin_type_advisor
 python -m dewpe.dupes.evaluate compare   # dupe finder: v0 vs v1 vs a baseline
 python -m dewpe.label --task aspects     # label eval sentences in the browser
